@@ -1,0 +1,10 @@
+<a routerLink="/">← Torna ai giochi</a>
+@if (errore()) {
+  <p>{{ errore() }}</p>
+} @else if (gioco(); as g) {
+  <h2>{{ g.nome }}</h2>
+  <p>Prezzo: {{ g.prezzo | currency:'EUR' }}</p>
+  <p>Prezzo scontato: {{ g.prezzo_scontato | currency:'EUR' }}</p>
+} @else {
+  <p>Caricamento…</p>
+}

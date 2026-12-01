@@ -11,4 +11,10 @@ export class GiocoService {
   getGiochi(): Observable<Gioco[]> {
     return this.http.get<Gioco[]>(this.url);
   }
+
+  getGioco(id: number): Observable<Gioco> {
+    return this.http.get<Gioco>(`${this.url}/${id}`);
+  }
+
+  // creaOrdine(...) lo aggiungerai nella sezione 8
 }
