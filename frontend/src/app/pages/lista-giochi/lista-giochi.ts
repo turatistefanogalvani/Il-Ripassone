@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
 import { GiocoService } from '../../services/gioco-service';
+import { CartService } from '../../services/cart-service';
 import { Gioco } from '../../models/gioco.model';
 
 @Component({
@@ -12,6 +13,7 @@ import { Gioco } from '../../models/gioco.model';
 })
 export class ListaGiochi implements OnInit {
   private service = inject(GiocoService);
+  cart = inject(CartService);
   giochi = signal<Gioco[]>([]);
   loading = signal(true);
   errore = signal('');

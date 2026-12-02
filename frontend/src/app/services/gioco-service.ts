@@ -16,5 +16,8 @@ export class GiocoService {
     return this.http.get<Gioco>(`${this.url}/${id}`);
   }
 
-  // creaOrdine(...) lo aggiungerai nella sezione 8
+  creaOrdine(o: { cliente: string; totale: number; giochi: number[] })
+      : Observable<{ id: number }> {
+    return this.http.post<{ id: number }>('/api/ordini', o);
+  }
 }
