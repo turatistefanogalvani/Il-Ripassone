@@ -1,0 +1,9 @@
+@for (g of cart.giochi; track $index) {
+  <p>{{ g.nome }} – {{ g.prezzo_scontato | currency:'EUR' }}</p>
+} @empty { <p>Carrello vuoto</p> }
+<p>Totale: {{ cart.totale | currency:'EUR' }}</p>
+<input [(ngModel)]="cliente" placeholder="Cognome">
+<button (click)="conferma()"
+        [disabled]="cart.giochi.length === 0 || !cliente">
+  Conferma ordine</button>
+<p>{{ esito() }}</p>
